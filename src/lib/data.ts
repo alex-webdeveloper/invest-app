@@ -91,7 +91,7 @@ export async function getMoexStocks(): Promise<Stock[]> {
 		return uniqueData.map((row: any[]) => ({
 			ticker: row[secidIndex],
 			name: row[nameIndex],
-			lastPrice: priceMap[row[secidIndex]] ?? 0,
+			lastPrice: priceMap[row[secidIndex]],
 		}));
 	} catch (error: unknown) {
 		throw new Error(

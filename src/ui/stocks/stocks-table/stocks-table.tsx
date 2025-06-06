@@ -33,7 +33,7 @@ export default async function StocksTable({ query, currentPage }: {
                 </td>
                 <td className="px-4 py-3 text-foreground">📄 {stock.name}</td>
                 <td className="px-4 py-3 text-foreground">
-                  💰 {stock.lastPrice?.toFixed(2)} ₽
+                  💰 {stock.lastPrice ? stock.lastPrice.toFixed(2) + ' ₽' : 'нет данных'}
                 </td>
               </tr>
             ))}

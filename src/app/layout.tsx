@@ -21,11 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const isProduction = host === 'www.invest-ru.ru';
 
   return {
-    title: "Котировки и курсы акций-invest-app.ru",
+    title: "Котировки и курсы акций invest-ru",
     description: "Вся информация предоставлена Московской биржей (MOEX ISS API) в режиме реального времени: текущие котировки акций ведущих компаний.",
     robots: isProduction ? 'index, follow' : 'noindex, nofollow',
     alternates: {
-      canonical: isProduction ? 'https://www.invest-ru.ru': undefined,
+      canonical: isProduction ? 'https://www.invest-ru.ru' : undefined,
     },
   };
 }

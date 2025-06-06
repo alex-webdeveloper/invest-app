@@ -3,11 +3,12 @@ import { getFilteredItems } from "@/lib/utils";
 import Pagination from "@/ui/pagination";
 import type { DividendInfo } from "@/lib/data";
 
-export default async function AnalyticsTable({ currentPage }: {
+export default async function AnalyticsTable({ query, currentPage }: {
+  query: string;
   currentPage: number;
 }) {
   const dividendTickers = await getTickersWithDividends();
-  const { itemsPerPage, totalPages } = getFilteredItems<DividendInfo>(dividendTickers, currentPage, null, 5);
+  const { itemsPerPage, totalPages } = getFilteredItems<DividendInfo>(dividendTickers, currentPage, query, 5);
 
   return (
     <div className="w-full">
